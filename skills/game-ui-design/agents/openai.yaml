@@ -1,0 +1,4 @@
+interface:
+  display_name: "Game UI Design Workflow"
+  short_description: "游戏 UI 策划、视觉规范、屏幕延展、单页生图与组件拆解全流程工作流（支持快速探索与完整契约双轨）"
+  default_prompt: "使用 $game-ui-design 为我的游戏规划 UI 规范与屏幕结构，并生成首张界面原型视觉。"

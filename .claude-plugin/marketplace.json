@@ -1,0 +1,20 @@
+{
+  "name": "game-ui-design-workflow",
+  "owner": {
+    "name": "dongfangliu",
+    "url": "https://github.com/dongfangliu"
+  },
+  "metadata": {
+    "description": "Game UI Design & Asset Pipeline skills for Claude Code",
+    "version": "2.0.0"
+  },
+  "plugins": [
+    {
+      "name": "game-ui-design-workflow",
+      "source": "./",
+      "description": "End-to-end game UI design system, page/component visual workflow, sprite-sheet splitting, 9-slice atlas packing, and multi-engine JSON handoff (Godot, Unity, Cocos, UrhoX, Web/CSS).",
+      "version": "2.0.0",
+      "license": "MIT"
+    }
+  ]
+}

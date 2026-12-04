@@ -1,0 +1,18 @@
+{
+  "name": "game-ui-design-workflow",
+  "displayName": "Game UI Design & Asset Pipeline",
+  "version": "2.0.0",
+  "description": "End-to-end game UI design system, page/component visual workflow, sprite-sheet splitting, 9-slice atlas packing, and multi-engine JSON handoff (Godot, Unity, Cocos, UrhoX, Web/CSS).",
+  "logo": "assets/logo.svg",
+  "author": {
+    "name": "guiguiyan930-source",
+    "url": "https://github.com/guiguiyan930-source"
+  },
+  "homepage": "https://github.com/dongfangliu/game-ui-design-workflow",
+  "repository": "https://github.com/dongfangliu/game-ui-design-workflow",
+  "suggestedPrompts": [
+    "为一个竖屏国风卡牌 RPG 快速探索一张主界面原型视觉",
+    "使用完整契约轨道建立游戏 UI 设计规范、屏幕地图并拆解可复用组件",
+    "将这张 UI 组件雪碧图切分为独立透明 PNG，打包图集并导出 Unity 与 UrhoX 清单"
+  ]
+}

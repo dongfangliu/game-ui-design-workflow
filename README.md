@@ -1,226 +1,145 @@
 # Game UI Design Workflow
 
-[![Validate](https://github.com/guiguiyan930-source/game-ui-design-workflow/actions/workflows/validate.yml/badge.svg)](https://github.com/guiguiyan930-source/game-ui-design-workflow/actions/workflows/validate.yml)
-[![Release](https://img.shields.io/github/v/release/guiguiyan930-source/game-ui-design-workflow)](https://github.com/guiguiyan930-source/game-ui-design-workflow/releases)
+[![Validate](https://github.com/dongfangliu/game-ui-design-workflow/actions/workflows/validate.yml/badge.svg)](https://github.com/dongfangliu/game-ui-design-workflow/actions/workflows/validate.yml)
+[![Release](https://img.shields.io/github/v/release/dongfangliu/game-ui-design-workflow)](https://github.com/dongfangliu/game-ui-design-workflow/releases)
 [![License](https://img.shields.io/github/license/guiguiyan930-source/game-ui-design-workflow)](LICENSE)
 
 ![Game UI Design Workflow](docs/assets/social-preview.png)
 
-一个面向 Cursor Agent 的游戏 UI 设计技能仓库。它用 Spec-Kit 风格的项目文档串联能力：
+一个面向 **Claude Code**、**Antigravity**、**Codex**（同时兼容 `npx skills` 与 Cursor）的现代化游戏 UI 设计与资产生产技能仓库。
 
-1. **策划与需求（生成第一步）**：游戏策划方案（GDD）、PRD、UI 交互逻辑 → `game-ui-product-design`
-2. UI 规范：建立视觉语言、设计令牌、布局和交互规则。
-3. UI 延展：从玩法与玩家旅程扩展完整屏幕地图。
-4. 页面生成：逐页生成方案、提示词与视觉稿。
-5. 组件拆解：把已批准页面拆成可复用、可交付的独立素材。
-6. 雪碧图拆分：去掉元素文字，将组件合图切成单元素透明 PNG，并打包 ZIP。
-7. 资产交付：语义命名、9-slice、Atlas 与 Godot / Unity / Cocos JSON。
+仓库收敛为 **2 个 100% 目录自包含的核心技能**，所有脚本、模板、Schema 与渐进式参考手册均随技能目录内聚分发，脱离本仓库安装到任意游戏工程即可直接运行：
 
-`game-ui-workflow` 是总控技能；阶段技能也可独立调用。项目事实保存在 `specs/<project>/`，避免只依赖对话上下文。
+1. **`game-ui-design`（游戏 UI 全链路设计与视觉生成）**
+   - 支持 **轻量探索轨（Fast-Track）**：一句话快速出主界面原型或切换国风/二次元/科幻画风，无需先审批长篇文档。
+   - 支持 **完整契约轨（Studio-Track）**：游戏策划（GDD）/ PRD / 交互状态机 → 视觉规范与 Design Tokens → 屏幕地图延展 → 单页提示词与生图 → 无文字可复用组件拆解。
+2. **`game-ui-asset-pipeline`（雪碧图切分、9-Slice 图集与六端导出）**
+   - 支持 **单图免建项直出（Standalone CLI）** 与 **契约衔接模式（Contract Mode）**。
+   - 自动连通域像素分离 / 纯色去底 → 语义重命名与去文字审查 → 9-Slice 保角拉伸校验 → 不旋转 RGBA 图集打包 → 导出 **Godot / Unity / Cocos / UrhoX（`urhox-libs/UI`）/ Web（CSS `border-image`）/ Generic** 确定性 JSON 清单。
 
-## 使用场景
+---
 
-- 只有游戏概念，需要先写策划方案、PRD 和 UI 交互逻辑再生图。
-- 只有游戏概念或参考图，需要先生成一张可讨论的 UI 原型视觉。
-- 已有页面结构，需要切换国风、科幻、卡通等视觉方向并保留版本对比。
-- 已有首页，需要延展编队、关卡、战斗、商城、活动等完整页面系统。
-- 页面已批准，需要拆成透明背景按钮、图标、卡片、角色和装饰素材。
-- 已生成组件雪碧图，需要自动切成单元素 PNG 并提供 ZIP 下载包。
-- 已有语义 PNG，需要生成 9-slice、Atlas 和引擎交付清单。
-- 团队需要把 UI 决策沉淀为可复用契约，避免连续页面风格漂移。
-- 设计成果需要交付开发，希望页面、组件、状态、尺寸和资源来源可追踪。
+## 30 秒安装（Claude / Antigravity / Codex）
 
-不适合直接用来替代游戏客户端实现、服务端接口设计或未经确认的大批量最终生图。
-
-## 30 秒使用方法
-
-安装到当前项目：
+### 方式一：跨平台安装器（推荐，支持 Copy 与实时热更新 Link/Junction）
 
 ```bash
-./install.sh --project /path/to/your-game
+# 安装到当前游戏工作区（同时覆盖 .agents/skills 与 .claude/skills）
+python install.py --project /path/to/your-game --agent all
+
+# 安装到本机全局（覆盖 Claude Code、Antigravity、Codex），使用软链 / Windows Junction 实时同步更新
+python install.py --global --agent all --mode link
+
+# 将整包作为 Antigravity 插件安装到 ~/.gemini/config/plugins/game-ui-design-workflow
+python install.py --global --plugin-bundle --mode link
 ```
 
-初始化 UI 工作区：
+Windows PowerShell 与 macOS/Linux Shell 也可直接调用 `./install.ps1` 或 `./install.sh`（参数完全一致）；从 1.x 旧版升级时可追加 `--force --clean-legacy` 自动清理旧的 7 个拆分技能目录。
+
+### 方式二：Open Agent Skills CLI（`npx skills`）
 
 ```bash
-python3 scripts/init_project.py your-game-id
+npx skills add dongfangliu/game-ui-design-workflow -g
 ```
 
-在 Cursor 中调用：
+### 方式三：Claude Code 原生插件市场
 
+仓库内置 `.claude-plugin/plugin.json` 与 `.claude-plugin/marketplace.json`，可在 Claude Code 中直接添加并安装：
 ```text
-使用 game-ui-workflow，读取 @specs/your-game-id 和我的参考图。
-依次执行第 1 步策划与 PRD（game-ui-product-design），再执行原型生成视觉、UI 风格切换、UI 延展、UI 组件拆解、雪碧图拆分打包和 Atlas 引擎交付。
-每一步完成后停止，列出检查项，并给出可直接复制的下一步调用文本。
+/plugin marketplace add dongfangliu/game-ui-design-workflow
+/plugin install game-ui-design-workflow@game-ui-design-workflow
 ```
 
-详细方法见 [中文调用指南](docs/SKILL_USAGE.zh-CN.md)。
+---
 
-## 工作流（第 1 步起）
+## 快速使用示例
 
+### 1. 快速单页原型探索（Fast-Track）
+在任意 Agent 对话中直接输入：
 ```text
-第 1 步  策划方案 + PRD + UI 交互逻辑（批准）
-第 2 步  原型生成视觉
-第 3 步  UI 风格切换与批准
-第 4 步  UI 页面延展与逐页生成
-第 5 步  UI 组件拆解与雪碧图生成
-第 6 步  雪碧图拆分、单元素 PNG 与 ZIP 打包
-第 7 步  语义命名、9-slice、Atlas 与引擎 JSON
+使用 game-ui-design，帮我为一款竖屏 9:16 赛博修仙肉鸽卡牌游戏快速探索一张主城首页原型视觉，走轻量探索轨，先不用写长篇 GDD。
 ```
 
-每一步都会说明输入、输出、检查项、人工门禁和可直接复制的下一步调用文本。**第 1 步未批准时不会进入原型生图**；页面未批准时不会提前拆解组件。
+### 2. 完整多页面立项交付（Studio-Track）
+```text
+使用 game-ui-design（完整契约轨），为一款横屏 16:9 国风卡牌 RPG 建立 UI 项目：
+先梳理核心循环 GDD、P0 PRD 与交互状态机，确认后制定 style-contract 视觉规范、延展屏幕地图并逐页生成视觉与组件雪碧图。
+```
 
-## 特性
+### 3. 单张雪碧图免建项一键切图 + 图集 + 六端导出
+```text
+使用 game-ui-asset-pipeline，将这张无文字 UI 组件雪碧图切分为独立透明 PNG 并打包 ZIP，按 9-slice 规则生成图集，导出 Unity、UrhoX 和 Web/CSS 清单。
+```
 
-- 8 个可自动触发或显式调用的 Cursor Agent Skills
-- 需求、研究、计划、任务、契约和复现文档持久化
-- 页面和组件提示词、图片、状态、版本及来源可追踪
-- PNG 真实尺寸、透明通道和 SVG 尺寸校验
-- 自动化测试与 GitHub Actions 持续验证
-- 图片工具不可用时安全降级为 `pending-generation`
+也可直接调用内置单命令 CLI：
+```bash
+python scripts/run_pipeline.py examples/factory-v2-shop/assets/sprites/shop-components-sheet.png \
+  --output-dir .tmp/shop-bundle \
+  --pack-id shop-ui \
+  --mapping examples/factory-v2-shop/mappings/shop-components.yaml \
+  --engines godot,unity,cocos,urhox,web,generic \
+  --force
+```
 
-## 目录
+更多操作示例见 [多端技能调用指南](docs/SKILL_USAGE.zh-CN.md)。
+
+---
+
+## 仓库目录结构
 
 ```text
+plugin.json                       # Antigravity 插件清单
+.claude-plugin/                   # Claude Code 插件与市场清单
+assets/logo.svg                   # 插件矢量图标
 skills/
-  game-ui-workflow/
-  game-ui-product-design/
-  game-ui-specification/
-  game-ui-extension/
-  game-ui-page-generator/
-  game-ui-component-breakdown/
-  game-ui-sprite-sheet-splitter/
-  game-ui-asset-pipeline/
-templates/
-  spec-kit/
-  contracts/
-scripts/
-  init_project.py
-  validate_project.py
-  validate_skills.py
-  split_sprite_sheet.py
-  build_sprite_atlas.py
-  export_engine_manifest.py
-schemas/
-config/
-tests/
-install.sh
-specs/
-examples/
+  game-ui-design/                 # 核心技能 1：设计体系、双轨工作流、生图与拆件
+    SKILL.md
+    agents/openai.yaml            # Codex UI 元数据
+    scripts/                      # 内置 init_project.py & validate_project.py
+    assets/templates/             # 内置 spec-kit/*.md & contracts/*.yaml
+    assets/schemas/               # 内置 JSON Schemas
+    references/                   # 7 份按需渐进加载的阶段规范手册
+  game-ui-asset-pipeline/         # 核心技能 2：像素切图、9-Slice 图集与六端导出
+    SKILL.md
+    agents/openai.yaml
+    scripts/                      # 内置 split / build_atlas / export / run_pipeline
+    assets/config/                # 内置切图与导出参数配置
+    references/                   # 9-slice 规则与六端导出字段手册
+scripts/                          # 跨平台安装器、技能合规校验器及向后兼容 CLI 包装
+evals/                            # 任务评测集 (evals.json) 与正负向触发评测集 (trigger-evals.json)
+examples/                         # 完整基准验证案例（云阙列传、月宫列传、欧美卡通生存商店等）
+tests/                            # 跨平台自动化单元测试套件
+install.py / install.ps1 / install.sh
 ```
 
-## 安装
+---
 
-使用一键安装脚本安装到指定项目：
+## 展示案例与文档
+
+- [多端技能调用指南](docs/SKILL_USAGE.zh-CN.md)
+- [多端与跨平台兼容性说明](docs/COMPATIBILITY.md)
+- [云阙列传：国风卡牌 RPG 完整交付案例](examples/guofeng-card-rpg/README.md)
+- [Factory v2 欧美卡通生存商店案例](examples/factory-v2-shop/README.md)
+- [月宫列传与专项示例索引](examples/README.md)
+- [视觉对比与效果演示](docs/DEMO.zh-CN.md)
+- [Factory v2 架构说明](docs/GAME_UI_FACTORY_V2.zh-CN.md)
+- [版本升级与契约迁移指南（含 1.x → 2.0）](docs/MIGRATION.md)
+
+---
+
+## 质量检查（Windows / macOS / Linux）
 
 ```bash
-./install.sh --project /path/to/your-game
+python -m pip install -r requirements.txt
+python -m unittest discover -s tests -v
+python scripts/validate_skills.py
+python scripts/validate_project.py examples/guofeng-card-rpg --strict
+python scripts/validate_project.py examples/moon-palace-rpg --strict
+python scripts/validate_project.py examples/factory-v2-shop --strict
 ```
 
-安装为个人技能：
-
-```bash
-./install.sh --personal
-```
-
-默认不会覆盖同名技能；确认升级时增加 `--force`。不要安装到 Cursor 内置的 `~/.cursor/skills-cursor/`。
-
-完整的安装、显式调用、分阶段确认、页面批准和组件拆解示例见
-[游戏 UI 技能调用指南](docs/SKILL_USAGE.zh-CN.md)。
-
-完整交付示例见 [云阙列传：国风卡牌 RPG 完整交付](examples/guofeng-card-rpg/README.md)。
-
-Factory v2 资产生产示例见 [欧美卡通生存商店：Token、语义切图、Atlas 与引擎 JSON](examples/factory-v2-shop/README.md)。
-
-更多分阶段示例见 [示例索引](examples/README.md)：
-
-- [云阙列传（主案例）](examples/guofeng-card-rpg/README.md)
-- [月宫列传](examples/moon-palace-rpg/README.md)
-- [UI 风格切换](examples/style-switch/README.md)
-- [UI 页面延展](examples/screen-extension/README.md)
-- [UI 组件包拆解](examples/component-pack/README.md)
-- [雪碧图拆分与 PNG 打包](examples/sprite-sheet-splitting/README.md)
-- [Game UI Factory v2 商店案例](examples/factory-v2-shop/README.md)
-
-视觉对比和完整操作链路见 [效果演示](docs/DEMO.zh-CN.md)。
-
-## 快速开始
-
-```bash
-python3 scripts/init_project.py guofeng-card-rpg
-python3 scripts/validate_project.py examples/guofeng-card-rpg
-```
-
-然后在 Cursor 中提出：
-
-```text
-使用 game-ui-workflow，根据参考图为一款国风卡牌 RPG 建立完整 UI 项目，
-先完成规范和屏幕地图，再生成首页视觉，批准后拆解首页组件。
-```
-
-端到端流程：
-
-```text
-spec.md
-  → research.md
-  → contracts/style-contract.yaml
-  → plan.md + contracts/screen-contract.yaml
-  → assets/pages/ + asset-manifest.yaml
-  → contracts/component-contract.yaml + assets/components/
-  → tasks.md + quickstart.md + validation
-```
-
-## 阶段调用
-
-- “建立这个游戏的 UI 规范” → `game-ui-specification`
-- “基于现有首页延展完整页面” → `game-ui-extension`
-- “生成商城页视觉并保存图片” → `game-ui-page-generator`
-- “把这个页面拆成透明背景组件” → `game-ui-component-breakdown`
-- “把组件雪碧图切成单个 PNG 并打包” → `game-ui-sprite-sheet-splitter`
-- “生成 9-slice、Atlas 和引擎 JSON” → `game-ui-asset-pipeline`
-- “从需求一直做到组件交付” → `game-ui-workflow`
-
-图片生成工具可用时，技能应实际生成并保存图片；不可用时保留完整提示词，将资源状态标为 `pending-generation`，不能伪造文件。
-
-## 项目约束
-
-- `spec.md` 是需求与验收标准的唯一来源。
-- `contracts/` 是跨阶段视觉一致性的唯一来源；后续阶段不得静默改写。
-- 页面生成一次只处理一个页面，批准后才进入组件拆解。
-- 所有资源必须登记到 `contracts/asset-manifest.yaml`。
-- 修改项目后运行校验脚本；失败项修复前不得宣称交付完成。
-
-## 质量检查
-
-```bash
-python3 -m unittest discover -s tests -v
-python3 scripts/validate_skills.py
-python3 scripts/validate_project.py examples/guofeng-card-rpg --strict
-python3 scripts/validate_project.py examples/moon-palace-rpg --strict
-python3 scripts/validate_project.py examples/factory-v2-shop --strict
-```
-
-GitHub Actions 会在 push 和 pull request 时自动运行这些检查。
-
-## 参与贡献与版本
-
-- 贡献方式：[CONTRIBUTING.md](CONTRIBUTING.md)
-- 版本记录：[CHANGELOG.md](CHANGELOG.md)
-- 发布与安装：[docs/RELEASE.md](docs/RELEASE.md)
-- 兼容性说明：[docs/COMPATIBILITY.md](docs/COMPATIBILITY.md)
-- Factory v2 架构：[docs/GAME_UI_FACTORY_V2.zh-CN.md](docs/GAME_UI_FACTORY_V2.zh-CN.md)
-- 路线图与未实现能力：[docs/ROADMAP.md](docs/ROADMAP.md)
-- 隐私与版权：[docs/SECURITY.md](docs/SECURITY.md)
-- 契约迁移：[docs/MIGRATION.md](docs/MIGRATION.md)
-- 问题与建议：[GitHub Issues](https://github.com/guiguiyan930-source/game-ui-design-workflow/issues)
+GitHub Actions 在每次 Push 与 PR 时自动在 **Ubuntu** 与 **Windows** 双平台矩阵上运行上述全部检查。
 
 ## 项目来源与演进
 
-本仓库由作者此前创建并维护的四个游戏 UI 技能整合演进而来：
-
-- [Game-UI-Extension](https://github.com/guiguiyan930-source/Game-UI-Extension)
-- [game-ui-page-generator](https://github.com/guiguiyan930-source/game-ui-page-generator)
-- [game-ui-specification](https://github.com/guiguiyan930-source/game-ui-specification)
-- [game-ui-component-breakdown](https://github.com/guiguiyan930-source/game-ui-component-breakdown)
-
-这些仓库属于同一作者的早期实践，并非本项目引入的第三方技能。整合原因、能力映射和新增内容见 [ORIGIN.md](ORIGIN.md)。
+本仓库由作者早期维护的四个独立游戏 UI 技能演进整合而来，并在 v2.0 升级为面向现代多 Agent 生态的自包含双技能架构。详见 [ORIGIN.md](ORIGIN.md)、[CHANGELOG.md](CHANGELOG.md) 与 [CONTRIBUTING.md](CONTRIBUTING.md)。

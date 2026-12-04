@@ -1,0 +1,32 @@
+{
+  "game-ui-design": [
+    {"query": "我想做一款暗黑国风志怪卡牌手游，竖屏 9:16，先帮我制定一套包含色板、圆角、材质光向的 UI 设计规范，并把主城大厅的生图提示词写出来", "should_trigger": true},
+    {"query": "目前游戏只有一张主界面参考图，帮我按玩家核心循环延展出编队、抽卡、背包、结算和商城的完整屏幕清单（screen-contract）", "should_trigger": true},
+    {"query": "生图之前先帮我把这款塔防肉鸽的 GDD 核心循环、P0 PRD 和局内 HUD 交互状态机整理好，等我确认", "should_trigger": true},
+    {"query": "先别写长篇策划了，快速帮我探索一张二次元机甲风的抽卡界面视觉原型看看排版感觉", "should_trigger": true},
+    {"query": "我们的商城页 home-v1 和 shop-v1 已经定稿批准了，请把它拆解成可复用的无文字按钮、页签、货币框和商品卡组件契约与雪碧图提示词", "should_trigger": true},
+    {"query": "Build a coherent game UI design system and style contract for a 16:9 cozy farming RPG, then generate the inventory screen brief and prompt", "should_trigger": true},
+    {"query": "把现有的卡通奇幻 UI 规范切换成硬朗的赛博战术 HUD 风格，同时标记受影响的下游页面为 stale", "should_trigger": true},
+    {"query": "审计一下这款回合制 RPG 的 UI 页面地图有没有缺漏孤岛页或缺少断网/金币不足的异常状态", "should_trigger": true},
+    {"query": "帮我用 React + Tailwind CSS 写一个 SaaS 后台的数据看板和用户权限管理表格页面", "should_trigger": false},
+    {"query": "这里有一张已经生成好的按钮图标合图 ui_buttons_sheet.png，直接帮我切成单张透明 PNG 并导出 Unity 和 UrhoX 图集 JSON", "should_trigger": false},
+    {"query": "把这张 2D 像素骑士立绘生成 8 帧跑步和挥剑攻击的透明序列帧动画精灵表", "should_trigger": false},
+    {"query": "帮我排查一下 UrhoX Lua 脚本里点击开始游戏按钮后房间匹配断线重连报错的 bug", "should_trigger": false},
+    {"query": "给这个 3D 角色模型在引擎里配置 Idle -> Walk -> Jump 的动画状态机切换条件", "should_trigger": false},
+    {"query": "用 DragonBones 播放 boss_ske.json 和 boss_tex.png 龙骨待机动画", "should_trigger": false}
+  ],
+  "game-ui-asset-pipeline": [
+    {"query": "帮我把这张 AI 生成的无文字 UI 组件雪碧图切成独立的透明背景 PNG，过滤掉噪点并打包成可下载的 ZIP", "should_trigger": true},
+    {"query": "我切好了按钮和弹窗底板单图，请按 mapping.yaml 绑定语义名字和 9-slice 边距，打成 2048 以内的不旋转 Atlas 并导出 Unity 与 Godot 清单", "should_trigger": true},
+    {"query": "把 assets/sprites/hud-sheet.png 纯色背景抠成透明切片，顺便生成 UrhoX urhox-libs/UI 和 Web CSS border-image 可以直接用的 JSON", "should_trigger": true},
+    {"query": "Split this game UI component sheet into individual transparent PNGs, apply 9-slice margins, pack a power-of-two atlas, and export Cocos & Unity manifests", "should_trigger": true},
+    {"query": "之前自动切图把发光按钮拆碎成了好几块，帮我调一下 connect-gap 和 background-tolerance 重新切分并校验 ZIP 包", "should_trigger": true},
+    {"query": "基于 specs/my-rpg 已经批准的 sprite-contract.yaml，执行图集打包并导出多引擎 JSON 交付物", "should_trigger": true},
+    {"query": "我只有一个做卡牌游戏的想法，还没任何美术图，先帮我写 GDD、UI 规范和主界面生图方案", "should_trigger": false},
+    {"query": "帮我把这段 MP4 角色技能特效视频抽帧扣绿幕转成 WebP 序列帧动画", "should_trigger": false},
+    {"query": "使用 TexturePacker 的 C# SDK 写一段运行时动态加载 AssetBundle 的热更新下载器代码", "should_trigger": false},
+    {"query": "帮我给企业官网首页设计一套极简黑白 Bento Grid 布局和 GSAP 滚动视差动画", "should_trigger": false},
+    {"query": "帮我把这份 Excel 商城道具配置表转成服务端读取的 Protobuf 和 JSON 配置", "should_trigger": false},
+    {"query": "修改一下游戏里的激励视频广告位 ID，接入看广告双倍金币逻辑", "should_trigger": false}
+  ]
+}

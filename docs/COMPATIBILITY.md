@@ -1,86 +1,43 @@
-# 兼容性说明
+# 多端与跨平台兼容性说明
 
-## Cursor
+## 支持的 Agent 生态
 
-本仓库使用标准 Cursor Agent Skill 目录：
+本仓库遵循现代 Agent Skills 自包含规范（渐进式披露 + 内置 `scripts/` / `assets/` / `references/`），原生支持以下平台：
 
-```text
-skill-name/
-└── SKILL.md
-```
+| 平台 | 项目级路径 | 全局/个人级路径 | 专属增强清单 |
+|---|---|---|---|
+| **Antigravity** | `<workspace>/.agents/skills/<skill>/` | `~/.gemini/config/skills/<skill>/` 或插件 `~/.gemini/config/plugins/game-ui-design-workflow/` | 根目录 `plugin.json` + `assets/logo.svg` |
+| **Claude Code** | `<workspace>/.claude/skills/<skill>/` | `~/.claude/skills/<skill>/` | `.claude-plugin/plugin.json` + `marketplace.json` |
+| **Codex** | `<workspace>/.agents/skills/<skill>/` | `~/.codex/skills/<skill>/` | 各技能内 `agents/openai.yaml` |
+| **`npx skills`** | 自动识别根 `skills/*/SKILL.md` | 自动分发至已安装的各 Agent 目录 | 标准 Frontmatter |
+| **Cursor**（可选兼容） | `<workspace>/.cursor/skills/<skill>/` | `~/.cursor/skills/<skill>/`（勿装入 `skills-cursor`） | `--agent cursor` |
 
-支持：
+### 生图与交互工具自适应
+- **结构化门禁提问**：优先调用当前环境的原生提问工具（如 Claude Code `AskUserQuestion`、Antigravity `ask_question`），无该工具时自动退化为简洁编号选项。
+- **图像生成**：自动探测会话内可用的图像生成工具（MCP `generate_image`/`edit_image`、Antigravity `image-generator` 子代理等）。无生图工具时不伪造占位假图，保留可复现提示词并标记 `status: pending-generation`。
 
-- 项目技能：`<project>/.cursor/skills/`
-- 个人技能：`~/.cursor/skills/`
-- Agent 自动触发或在请求中显式写出技能名
+## 操作系统与 Python 环境
 
-不要安装到 `~/.cursor/skills-cursor/`，该目录由 Cursor 管理。
+- **支持系统**：Windows 10/11（PowerShell 5.1+ / pwsh）、macOS、Linux
+- **安装器**：`install.py` / `install.ps1` / `install.sh` 均调用零第三方依赖的 Python 标准库实现；`--mode link` 在 Windows 下自动降级使用无需管理员权限的 NTFS Directory Junction（`mklink /J`），卸载时安全解除重解析点，绝不误删源目录文件。
+- **管线脚本依赖**：Python 3.9+（CI 验证 3.11），依赖 `PyYAML` 与 `Pillow`：
+  ```bash
+  python -m pip install -r requirements.txt
+  ```
+- **跨平台路径一致性**：所有生成的 YAML 与 JSON 清单统一输出 POSIX 正斜杠（`/`）相对路径，避免在 Windows 上生成含反斜杠 `\` 的跨平台污染产物。
 
-图片生成取决于当前 Cursor 环境是否提供图片工具。工具不可用时，技能会保留提示词并标记 `pending-generation`。
+## 导出目标与资源边界
 
-## Python
+内置资产管线支持真实文件与结构检查：
+- **PNG**：校验 IHDR 真实像素宽高与 Alpha / `tRNS` 透明通道
+- **SVG**：校验 `width`/`height` 或 `viewBox`
+- **ZIP**：校验雪碧图拆分包可解压性与单元素完整性
+- **Atlas**：不旋转 RGBA PNG 图集（可选 2 的幂补齐）与对应 JSON
+- **六类导出目标**：`godot`、`unity`、`cocos`、`urhox`（自动剥离 `assets/` 前缀适配 `urhox-libs/UI` ResourceCache）、`web`（预计算 CSS `background-position` 与 `border-image-slice`）、`generic`
 
-- 最低建议版本：Python 3.9
-- CI 验证版本：Python 3.11
-- 依赖：PyYAML、Pillow
+> 内置导出器输出确定性 JSON 交付清单，不直接生成带私有 GUID 的原生引擎二进制工程文件（如 `.meta`、`.tres`、`.plist`）。
 
-安装：
+## 中文文字与契约版本
 
-```bash
-python3 -m pip install -r requirements.txt
-```
-
-支持 macOS 和 Linux。Windows 用户可以直接运行 Python 脚本，但 `install.sh` 需要 WSL、Git Bash 或手动复制技能目录。
-
-## 资源格式
-
-验证脚本当前执行真实文件检查：
-
-- PNG：读取实际宽高和 Alpha / `tRNS` 透明信息
-- SVG：读取 `width`、`height` 或 `viewBox`
-- ZIP：雪碧图组件包检查文件格式和可解压性
-- Atlas：RGBA PNG 与 JSON regions，不旋转素材
-- 引擎交付：Godot、Unity、Cocos JSON handoff
-
-其他格式：
-
-- JPG、WEBP、GIF 等资源路径仍会检查
-- 实际尺寸与透明通道暂不检查，会产生警告
-- `--strict` 会把该警告视为错误
-
-需要严格交付时，页面优先使用 PNG，透明控件使用 PNG 或 SVG。
-
-雪碧图自动拆分支持透明背景和近似纯色背景。复杂渐变背景、元素遮挡或粘连无法可靠自动恢复，应重新生成规范雪碧图。
-
-内置 exporter 不生成原生 Godot、Unity 或 Cocos 工程文件；具体边界见 [Factory v2 架构](GAME_UI_FACTORY_V2.zh-CN.md)。
-
-## 图片比例
-
-图片工具可能只支持有限比例。必须在 manifest 记录实际尺寸，不能把目标尺寸写成实际尺寸。
-
-处理方式：
-
-1. 选择工具最接近的比例。
-2. 记录真实输出尺寸。
-3. 重新生成或使用图像工具裁切。
-4. 裁切后再次运行严格校验。
-
-## 中文文字
-
-生成模型对中文排版的可靠性不固定：
-
-- 原型阶段可以使用短词验证层级。
-- 正式页面建议生成无文字底板，再由设计或客户端排版。
-- 出现乱码时不得批准资源。
-- 按钮和卡片组件默认不生成文字。
-
-## 契约版本
-
-当前模板使用：
-
-```yaml
-schema_version: 1
-```
-
-不同 `schema_version` 的项目不应直接混用。升级方法见 [MIGRATION.md](MIGRATION.md)。
+- AI 生图模型对密集小字号中文可靠性有限：原型探索期可用短词验证层级；正式交付底板与切片组件遵循 `text_policy: remove-all`（无烘焙文字，交由客户端动态排字）。
+- 当前契约模板统一使用 `schema_version: 1`，从 1.x 旧版升级至 2.0 双技能架构的方法见 [MIGRATION.md](MIGRATION.md)。

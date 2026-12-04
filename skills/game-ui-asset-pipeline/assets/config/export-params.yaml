@@ -1,0 +1,25 @@
+schema_version: 1
+atlas:
+  max_size: [2048, 2048]
+  padding: 2
+  power_of_two: true
+  allow_rotation: false
+godot:
+  manifest_format: json
+  native_theme_export: false
+unity:
+  manifest_format: json
+  sprite_mode: multiple
+  pixels_per_unit: 100
+cocos:
+  manifest_format: json
+urhox:
+  manifest_format: json
+  strip_assets_prefix: true
+  ui_library: urhox-libs/UI
+web:
+  manifest_format: json
+  css_border_image: true
+notes:
+  - Export scripts create deterministic JSON handoff manifests with POSIX forward-slash paths.
+  - Native engine project importers (.tres, .meta, .plist) remain roadmap integrations.

@@ -1,0 +1,70 @@
+{
+  "suite_name": "game-ui-design-workflow-v2",
+  "skills": [
+    {
+      "skill_name": "game-ui-design",
+      "evals": [
+        {
+          "id": 1,
+          "eval_name": "fast-track-roguelike-home-prototype",
+          "prompt": "我在做一个赛博修仙题材的竖屏肉鸽卡牌手游（9:16），现在还没写详细文档，想先快速出一张主城首页的 UI 原型看看信息层级和霓虹符箓画风，不用先走冗长的 GDD 审批。",
+          "expected_output": "使用轻量探索轨（--track fast）在 specs/ 下初始化项目，填写最小 spec.md、style-contract.yaml 与 home 屏幕契约，生成结构化提示词 prompts/pages/home.md（并在有生图工具时落盘图片，无工具时诚实标记 pending-generation），全程无需强制写满并审批三份长策划文档。",
+          "files": [],
+          "assertions": [
+            "Runs init_project.py with --track fast and creates specs/<project-id>/quickstart.md containing '- track: fast'",
+            "Populates contracts/style-contract.yaml with explicit hex color values and unified lighting direction",
+            "Creates prompts/pages/home.md with all 7 required sections including positive prompt and negative constraints",
+            "Passes validate_project.py without errors"
+          ]
+        },
+        {
+          "id": 2,
+          "eval_name": "studio-track-product-design-gate",
+          "prompt": "我们要正式立项一款横屏 16:9 末日生存建造手游的全套 UI，请按完整规范流程先帮我梳理核心玩法循环、P0 页面需求（主界面、建造台、背包、交易行、战斗 HUD）和交互状态机，等我评审通过后再进入生图。",
+          "expected_output": "使用完整契约轨初始化项目，撰写非空的 gdd.md、prd.md、interaction.md（状态均保持 draft），完成三文档交叉一致性检查后停在门禁等待用户确认，不提前生成任何页面图像。",
+          "files": [],
+          "assertions": [
+            "Creates gdd.md, prd.md, and interaction.md with '- status: draft' and zero '{{PROJECT_ID}}' placeholders",
+            "Covers all 5 requested P0 screens across prd.md and interaction.md state machines",
+            "Stops at the human approval gate without fabricating or generating page images prematurely",
+            "Passes validate_project.py without errors"
+          ]
+        }
+      ]
+    },
+    {
+      "skill_name": "game-ui-asset-pipeline",
+      "evals": [
+        {
+          "id": 3,
+          "eval_name": "standalone-sheet-to-urhox-unity-web",
+          "prompt": "我手头已经有一张无文字的商店 UI 组件雪碧图 examples/factory-v2-shop/assets/sprites/shop-components-sheet.png 和语义映射文件 examples/factory-v2-shop/mappings/shop-components.yaml，不需要新建策划工程，直接帮我切出单张透明 PNG、打成图集，并同时导出 Unity、UrhoX 和 Web/CSS 的 JSON 清单到临时输出目录。",
+          "expected_output": "使用单图免建项模式（run_pipeline.py）在指定输出目录生成 9 张语义透明 PNG、ZIP 压缩包、不旋转 RGBA 图集，以及 unity、urhox、web 三个目标的 JSON 清单，所有路径均为 POSIX 正斜杠。",
+          "files": [
+            "examples/factory-v2-shop/assets/sprites/shop-components-sheet.png",
+            "examples/factory-v2-shop/mappings/shop-components.yaml"
+          ],
+          "assertions": [
+            "Produces 9 transparent PNG files named by semantic_name and a valid ZIP archive containing sprite-manifest.yaml",
+            "Generates non-rotated RGBA atlas PNG and JSON with POSIX forward-slash paths",
+            "Exports unity, urhox (with stripped assets/ prefix rule and 9-slice margins), and web (with CSS borderImageSlice) JSON manifests"
+          ]
+        },
+        {
+          "id": 4,
+          "eval_name": "contract-mode-atlas-and-handoff",
+          "prompt": "对已有的契约项目副本 factory-v2-shop 重新执行图集打包并增加 urhox 与 godot 导出目标，完成后跑严格校验确认通过。",
+          "expected_output": "更新 export-contract.yaml 增加 urhox 目标，运行 build_sprite_atlas.py 与 export_engine_manifest.py，并通过 validate_project.py --strict 零报错零警告。",
+          "files": [
+            "examples/factory-v2-shop"
+          ],
+          "assertions": [
+            "Updates contracts/atlas-contract.yaml and contracts/export-contract.yaml cleanly",
+            "Generates exports/urhox/shop-ui.json and exports/godot/shop-ui.json",
+            "Passes validate_project.py --strict with 0 errors and 0 warnings"
+          ]
+        }
+      ]
+    }
+  ]
+}

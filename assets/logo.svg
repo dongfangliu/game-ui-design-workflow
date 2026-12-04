@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="32" y1="32" x2="224" y2="224" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E293B"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    <linearGradient id="accentCyan" x1="48" y1="48" x2="208" y2="208" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#6366F1"/>
+    </linearGradient>
+    <linearGradient id="accentGold" x1="88" y1="88" x2="176" y2="176" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FBBF24"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+  </defs>
+  <!-- Outer badge with >12% margin (32px inset on 256px canvas) -->
+  <rect x="32" y="32" width="192" height="192" rx="40" fill="url(#bgGrad)" stroke="url(#accentCyan)" stroke-width="6"/>
+  <!-- 9-slice guide lines -->
+  <line x1="88" y1="56" x2="88" y2="200" stroke="#38BDF8" stroke-width="2.5" stroke-dasharray="6 6" opacity="0.65"/>
+  <line x1="168" y1="56" x2="168" y2="200" stroke="#38BDF8" stroke-width="2.5" stroke-dasharray="6 6" opacity="0.65"/>
+  <line x1="56" y1="92" x2="200" y2="92" stroke="#38BDF8" stroke-width="2.5" stroke-dasharray="6 6" opacity="0.65"/>
+  <line x1="56" y1="164" x2="200" y2="164" stroke="#38BDF8" stroke-width="2.5" stroke-dasharray="6 6" opacity="0.65"/>
+  <!-- Center game UI crystal / button emblem -->
+  <rect x="98" y="104" width="60" height="48" rx="12" fill="url(#accentGold)"/>
+  <path d="M128 114L138 128L128 142L118 128Z" fill="#FFFBEB"/>
+  <!-- Corner HUD brackets -->
+  <path d="M58 76V58H76" stroke="#F8FAFC" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M198 76V58H180" stroke="#F8FAFC" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M58 180V198H76" stroke="#F8FAFC" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M198 180V198H180" stroke="#F8FAFC" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

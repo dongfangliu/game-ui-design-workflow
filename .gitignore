@@ -1,5 +1,12 @@
 __pycache__/
 *.pyc
+*.egg-info/
 .DS_Store
 .venv/
+.tmp/
 .cursor/
+.claude/
+.codex/
+.agents/
+specs/*
+!specs/.gitkeep

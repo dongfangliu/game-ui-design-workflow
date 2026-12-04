@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import shutil
 import sys
 import tempfile
 import unittest
@@ -11,21 +10,22 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
 from init_project import initialize  # noqa: E402
+from validate_project import validate  # noqa: E402
 
 
 class InitProjectTests(unittest.TestCase):
     def setUp(self) -> None:
         self.temp_dir = tempfile.TemporaryDirectory()
-        self.root = Path(self.temp_dir.name)
-        shutil.copytree(ROOT / "templates", self.root / "templates")
+        self.workspace = Path(self.temp_dir.name)
 
     def tearDown(self) -> None:
         self.temp_dir.cleanup()
 
-    def test_initializes_all_documents_and_contracts(self) -> None:
-        project, written = initialize(self.root, "specs", "test-game", False)
+    def test_initializes_from_bundled_skill_templates_into_empty_workspace(self) -> None:
+        # Notice: workspace is completely empty (no templates/ copied into workspace!)
+        project, written = initialize(self.workspace, "specs", "test-game", False)
 
-        self.assertEqual(project, self.root / "specs" / "test-game")
+        self.assertEqual(project, self.workspace / "specs" / "test-game")
         self.assertGreaterEqual(len(written), 16)
         self.assertTrue((project / "spec.md").is_file())
         self.assertTrue((project / "gdd.md").is_file())
@@ -34,25 +34,36 @@ class InitProjectTests(unittest.TestCase):
         self.assertTrue((project / "contracts" / "style-contract.yaml").is_file())
         self.assertIn(
             "test-game",
-            (project / "contracts" / "style-contract.yaml").read_text(),
+            (project / "contracts" / "style-contract.yaml").read_text(encoding="utf-8"),
         )
-        self.assertNotIn("{{PROJECT_ID}}", (project / "spec.md").read_text())
-        self.assertNotIn("{{PROJECT_ID}}", (project / "gdd.md").read_text())
+        self.assertNotIn("{{PROJECT_ID}}", (project / "spec.md").read_text(encoding="utf-8"))
+        self.assertNotIn("{{PROJECT_ID}}", (project / "gdd.md").read_text(encoding="utf-8"))
+
+        report = validate(project, strict=False)
+        self.assertEqual(report.errors, [])
+
+    def test_fast_track_records_metadata_in_quickstart(self) -> None:
+        project, _ = initialize(
+            self.workspace, "specs", "fast-proto", False, track="fast"
+        )
+        quickstart_text = (project / "quickstart.md").read_text(encoding="utf-8")
+        self.assertIn("- track: fast", quickstart_text)
+        self.assertIn("- skip_planning_gate: true", quickstart_text)
 
     def test_rejects_invalid_project_id(self) -> None:
         with self.assertRaisesRegex(ValueError, "project_id"):
-            initialize(self.root, "specs", "Bad Project", False)
+            initialize(self.workspace, "specs", "Bad Project", False)
 
     def test_rejects_unsafe_base_directory(self) -> None:
         with self.assertRaisesRegex(ValueError, "base_dir"):
-            initialize(self.root, "../outside", "test-game", False)
+            initialize(self.workspace, "../outside", "test-game", False)
 
     def test_force_does_not_remove_generated_assets(self) -> None:
-        project, _ = initialize(self.root, "specs", "test-game", False)
+        project, _ = initialize(self.workspace, "specs", "test-game", False)
         asset = project / "assets" / "pages" / "existing.png"
         asset.write_bytes(b"generated")
 
-        initialize(self.root, "specs", "test-game", True)
+        initialize(self.workspace, "specs", "test-game", True)
 
         self.assertEqual(asset.read_bytes(), b"generated")
 

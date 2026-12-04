@@ -1,0 +1,4 @@
+interface:
+  display_name: "Game UI Asset Pipeline"
+  short_description: "UI 雪碧图去底切分、无文字审查、9-Slice 图集打包与六端导出（Godot / Unity / Cocos / UrhoX / Web / Generic）"
+  default_prompt: "使用 $game-ui-asset-pipeline 将我的 UI 组件雪碧图切分为透明单图，打包图集并导出目标引擎 JSON 清单。"
